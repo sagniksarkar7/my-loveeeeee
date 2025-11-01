@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For the Love of my Life ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+      color: #3b0a45;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 30px;
+      position: relative;
+    }
+
+    header h1 {
+      font-size: 2.8em;
+      color: #ff007f;
+      animation: fadeInDown 1.2s ease;
+    }
+
+    header p {
+      color: #5b0c3c;
+      margin-top: 10px;
+      font-size: 1.1em;
+      animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeInDown {
+      from {opacity: 0; transform: translateY(-30px);} to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;} to {opacity: 1;}
+    }
+
+    .music-control {
+      margin-top: 20px;
+      display: inline-block;
+      background: #ff007f;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .music-control:hover {
+      transform: scale(1.05);
+      background: #ff338f;
+    }
+
+    .section {
+      max-width: 1000px;
+      margin: 60px auto;
+      background: rgba(255,255,255,0.75);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      animation: fadeUp 1.2s ease;
+    }
+
+    @keyframes fadeUp {
+      from {opacity: 0; transform: translateY(30px);} to {opacity: 1; transform: translateY(0);}
+    }
+
+    .section h2 {
+      color: #c2185b;
+      font-size: 1.8em;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .section p {
+      line-height: 1.7;
+      font-size: 1.1em;
+      text-align: justify;
+      color: #4a0036;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 15px;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.08);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .poem {
+      text-align: center;
+      font-style: italic;
+      font-size: 1.2em;
+      color: #6a004a;
+      margin-top: 20px;
+    }
+
+    .timeline {
+      margin-top: 30px;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin: 20px 0;
+      padding: 15px;
+      background: rgba(255, 0, 127, 0.1);
+      border-radius: 15px;
+      animation: fadeUp 1.2s ease;
+    }
+
+    .timeline-item span {
+      background: #ff007f;
+      color: white;
+      font-weight: bold;
+      border-radius: 10px;
+      padding: 5px 12px;
+    }
+
+    .note-box {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    textarea {
+      width: 80%;
+      max-width: 600px;
+      height: 100px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 2px solid #ff007f;
+      resize: none;
+      outline: none;
+      font-size: 1em;
+      margin-bottom: 10px;
+    }
+
+    .save-btn {
+      background: #c2185b;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: 0.3s;
+    }
+
+    .save-btn:hover {
+      background: #ff007f;
+      transform: scale(1.05);
+    }
+
+    .saved-note {
+      margin-top: 15px;
+      background: #fff0f5;
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 15px;
+      color: #7b0041;
+      font-size: 1.1em;
+    }
+
+    footer {
+      text-align: center;
+      color: #4a0036;
+      padding: 40px 20px;
+      background: rgba(255, 255, 255, 0.3);
+      font-size: 0.9em;
+      border-top: 2px solid #ff007f;
+      margin-top: 80px;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: 0;
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      0% {transform: translateY(0) scale(1); opacity: 0.9;}
+      50% {opacity: 1;}
+      100% {transform: translateY(-100vh) scale(1.5); opacity: 0;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>For the Love of my Life 💖</h1>
+    <p>I wholeheartedly dedicate this song to you — it perfectly reflects how I feel about you..</p>
+    <button class="music-control" onclick="toggleMusic()">Click me and Listen 👉🏻👈🏻</button>
+  </header>
+
+  <audio id="bgMusic" loop>
+    <!-- Replace the src below with your preferred background song URL -->
+    <source src="Chaar Kadam Pk 128 Kbps.mp3" type="audio/mpeg">
+  </audio>
+
+  <section class="section">
+    <h2>My Letter To You</h2>
+    <p>
+      Baby, every single time I say, “You don’t know how much I love you,” I really, truly mean it, from the deepest corner of my heart. Those aren’t just words I throw around, they carry the weight of every emotion, every heartbeat, and every silent moment where all I can think about is you. Sometimes, I know I act as a little stubborn, maybe a bit moody or unorganized, I’m not perfect, and I know that. But somehow, despite all my flaws, the moment you walked into my life, everything started falling into place like magic. My days started to have meaning, my nights became peaceful, and my heart finally found a home — in <b>YOU</b>.
+Before you, my life was just passing by. A blur of moments that didn’t feel like they belonged to anything. But now, since the day you entered it, everything feels alive. The air feels lighter, the mornings are brighter, and every little thing, a song, a sunset, a quiet evening, everything reminds me of you. You’ve turned my ordinary world into something heavenly. When I say you’re my peace, I mean you’re the calm in my storm, the reason I still believe that love can be this beautiful, this real, and this pure.
+I know you haven’t always been treated the way you deserve. I know there were times when people took your kindness for granted, when you felt unloved, unseen, and unappreciated. It breaks my heart to even think about that. You didn’t deserve any of that pain. You deserved care, respect, and warmth.The kind of love that stays gentle even when things get tough. But baby, now that I’m here, I promise you that things will never be the same again. You’ll never have to question your worth, never have to wonder if you’re enough, because you are more than enough for me, in every possible way.
+I will love you in ways you’ve never been loved before. I’ll love you patiently when you’re quiet, passionately when you’re happy, and endlessly when you’re sad. I’ll stand by you in your best and hold you even tighter in your worst. I’ll remind you every single day how beautiful your soul is, how much light you bring into my life, and how lucky I am to have you. You’ve become the rhythm my heart beats to, the comfort my mind runs to, and the reason I smile without any reason at all.
+You’ve changed me in ways you’ll never fully understand. You’ve made me softer, calmer, more human. You’ve taught me what it means to truly care, to love without expectations, and to trust without fear. I don’t just want you in my life, I need you. You are my comfort zone, my constant, my favorite person in this entire world.
+So, baby, no matter how much I say it, words will always fall short. I loveeeeeee youuuuuuuuuuuu babygirl. Not just in this moment, but in every heartbeat, in every breath, in every lifetime that could ever exist. You’ve become my forever, and I’ll spend every single day proving to you that my love is real, endless, and only yours. 💞
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>The Girl that I am madly in Love with</h2>
+    <div class="gallery">
+      <img src="1.jpeg" alt="Memory 1">
+      <img src="2.jpeg" alt="Memory 2">
+      <img src="3.jpeg" alt="Memory 3">
+      <img src="4.jpeg" alt="Memory 4">
+      <img src="5.jpeg" alt="Memory 5">
+      <img src="6.jpeg" alt="Memory 6">
+      <img src="7.JPG" alt="Memory 7">
+      <img src="8.JPG" alt="Memory 8">
+      <img src="9.JPG" alt="Memory 7">
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>5 Body Parts of yours that I love the most</h2>
+    <div class="timeline">
+      <div class="timeline-item"><span>Your Eyes</span> I want stare at those eyes and get lost in those forever.</div>
+      <div class="timeline-item"><span>Your Hairs</span>The smell of your hairs beats every perfume in this world. [Though I didn't smell those till now 😬]</div>
+      <div class="timeline-item"><span>Your Lips</span> Wanna taste every inch of your lips with mine.</div>
+      <div class="timeline-item"><span>Your Feet</span> Touch your feet and seek your blessings cuz God blessed me with you.</div>
+      <div class="timeline-item"><span>Your Hands</span>Wanna hold them forever, till my last BREATH.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>💌 “You Are My Always” 💌</h2>
+    <div class="poem">
+      From the moment you came, my world found its tune, <br>
+Like stars that awaken the calm silver moon.<br>
+Your smile lit the skies, my nights turned to day,<br>
+And all of my darkness just faded away.<br>
+<br>
+Your voice is a melody, gentle and sweet,<br>
+A rhythm my heart now can’t skip a beat.<br>
+Your laughter — a song I could listen forever,<br>
+A sound so divine, it could silence the weather.<br>
+<br>
+Your eyes, oh my love, like oceans so deep,<br>
+Hold stories and secrets my soul longs to keep.<br>
+When I look into them, I forget where I am,<br>
+The world disappears — I don’t give a damn.<br>
+<br>
+You walked into my life, and time stood still,<br>
+You painted my heart with colors of will.<br>
+I was lost, I was broken, I had no clue,<br>
+That the one I was searching for, was always you.<br>
+<br>
+You’re the calm in my storm, the peace in my pain,<br>
+The rainbow that comes after tears and rain.<br>
+When I hold your hand, the world feels right,<br>
+You’re my sun in the morning, my moon every night.<br>
+<br>
+I love how you speak, how you dream, how you smile,<br>
+How your love makes this crazy world worthwhile.<br>
+Every word from your lips feels like a prayer,<br>
+Every breath that you take, I just want to be there.<br>
+<br>
+You’re the rhythm in my silence, the verse in my song,<br>
+With you, my love, I feel I belong.<br>
+You make the dull moments shimmer and shine,<br>
+You’re not just my love — you’re the reason I’m fine.<br>
+<br>
+I promise, my darling, through every fall,<br>
+To catch you, protect you, and give you my all.<br>
+Through laughter and pain, through joy and through fear,<br>
+I’ll stand beside you, year after year.<br>
+<br>
+If forever exists, then you are my forever,<br>
+A bond that no force could ever sever.<br>
+My heart beats your name, with every rhyme,<br>
+I’ll love you, baby, till the end of time.<br>
+<br>
+So here’s my confession, simple yet true —<br>
+My world starts and ends with you.<br>
+No matter where life may choose to steer,<br>
+I’ll love you louder, every year. ❤️<br>
+    </div>
+  </section>
+
+  <section class="section note-box">
+    <h2>"चार कदम बस, चार कदम, चलदो न साथ मेरे 🖤"</h2>
+    <!-- <textarea id="noteInput" placeholder="Write something sweet..."></textarea><br>
+    <button class="save-btn" onclick="saveNote()">Save Note</button>
+    <div id="savedNote" class="saved-note" style="display:none"></div> -->
+  </section>
+
+  <footer>
+    Made with infinite love ❤️ | This page is yours forever.
+  </footer>
+
+  <script>
+    const music = document.getElementById('bgMusic');
+    let playing = false;
+    function toggleMusic() {
+      if (!playing) {
+        music.play();
+      } else {
+        music.pause();
+      }
+      playing = !playing;
+    }
+
+    function saveNote() {
+      const input = document.getElementById('noteInput').value.trim();
+      if (input) {
+        const saved = document.getElementById('savedNote');
+        saved.innerText = input;
+        saved.style.display = 'inline-block';
+        document.getElementById('noteInput').value = '';
+      }
+    }
+
+    // Floating hearts generator
+    const colors = ['#ff007f', '#ff66b3', '#ff338f', '#e60073'];
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 4 + Math.random() * 3 + 's';
+      heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHeart, 700);
+  </script>
+</body>
+</html>
